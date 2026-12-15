@@ -1,0 +1,447 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="light dark" />
+<meta name="description" content="New Age Organization LLC is an Ohio software company building Prime Linux — a polished, safe desktop layer on CachyOS and Hyprland." />
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230b0f14'/%3E%3Cpath d='M18 46V18h14a10 10 0 0 1 0 20h-8' fill='none' stroke='%232ee6a8' stroke-width='6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E" />
+<title>New Age Organization — Prime Linux</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    color-scheme: light dark;
+    --bg:#eef2f4; --bg2:#e2eaed; --surface:#ffffff; --surface2:#f6f9fa;
+    --ink:#0b141a; --muted:#52636d; --line:#d3dee3;
+    --accent:#00875f; --accent-ink:#ffffff; --accent-soft:#d9f5e9;
+    --blue:#2f5fe8; --amber:#b96a00;
+    --dark:#0b0f14; --dark2:#121a22; --dark-line:#24313d;
+    --mint:#2ee6a8; --sky:#6ea8ff;
+    --radius:20px; --max:1160px;
+    --shadow:0 24px 60px rgba(11,20,26,.14);
+  }
+  @media (prefers-color-scheme: dark){
+    :root{
+      --bg:#0b0f14; --bg2:#0e151d; --surface:#121a22; --surface2:#16212c;
+      --ink:#edf4f7; --muted:#9db0bc; --line:#24313d;
+      --accent:#2ee6a8; --accent-ink:#062117; --accent-soft:#123529;
+      --blue:#6ea8ff; --amber:#ffb454;
+      --shadow:0 24px 60px rgba(0,0,0,.45);
+    }
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  @media (prefers-reduced-motion: reduce){ html{scroll-behavior:auto} *{transition:none!important} }
+  body{
+    margin:0; background:var(--bg); color:var(--ink);
+    font-family:"Manrope",system-ui,-apple-system,"Segoe UI",sans-serif;
+    line-height:1.6; -webkit-font-smoothing:antialiased;
+    padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px));
+  }
+  a{color:inherit}
+  .wrap{max-width:var(--max); margin:0 auto; padding:0 22px}
+  .mono{font-family:"JetBrains Mono",ui-monospace,monospace}
+
+  /* Nav */
+  header{
+    position:sticky; top:0; z-index:50;
+    background:color-mix(in srgb, var(--bg) 86%, transparent);
+    backdrop-filter:blur(14px); -webkit-backdrop-filter:blur(14px);
+    border-bottom:1px solid var(--line);
+  }
+  .nav{display:flex; align-items:center; justify-content:space-between; gap:16px; min-height:68px}
+  .brand{display:flex; align-items:center; gap:12px; text-decoration:none; font-weight:800; letter-spacing:-.02em; padding:8px 0}
+  .mark{
+    width:38px;height:38px;border-radius:11px;background:var(--dark);color:var(--mint);
+    display:grid;place-items:center;font-family:"JetBrains Mono",monospace;font-weight:700;font-size:19px;flex:none;
+    border:1px solid var(--dark-line);
+  }
+  .brand small{display:block;font-weight:600;color:var(--muted);font-size:12px;letter-spacing:.02em;line-height:1.2}
+  nav.links{display:flex;align-items:center;gap:6px}
+  nav.links a{text-decoration:none;font-weight:600;font-size:15px;color:var(--muted);padding:10px 12px;border-radius:10px;min-height:40px;display:inline-flex;align-items:center}
+  nav.links a:hover{color:var(--ink);background:var(--surface2)}
+  nav.links a.cta{background:var(--ink);color:var(--bg);padding:10px 18px;border-radius:999px}
+  nav.links a.cta:hover{opacity:.88;background:var(--ink)}
+  @media(max-width:720px){ nav.links a:not(.cta){display:none} .brand small{display:none} }
+
+  /* Hero */
+  .hero{padding:72px 0 56px; position:relative; overflow:hidden}
+  .hero::before{
+    content:""; position:absolute; inset:-40% -10% auto auto; width:640px;height:640px;border-radius:50%;
+    background:radial-gradient(circle, color-mix(in srgb, var(--accent) 22%, transparent), transparent 65%);
+    pointer-events:none;
+  }
+  .hero-grid{display:grid;grid-template-columns:1.02fr .98fr;gap:52px;align-items:center;position:relative}
+  @media(max-width:920px){ .hero-grid{grid-template-columns:1fr;gap:40px} .hero{padding:48px 0 44px} }
+  .eyebrow{
+    display:inline-flex;align-items:center;gap:9px;font-family:"JetBrains Mono",monospace;font-size:13px;font-weight:500;
+    background:var(--surface);border:1px solid var(--line);border-radius:999px;padding:7px 14px 7px 10px;color:var(--muted);
+  }
+  .dot{width:8px;height:8px;border-radius:50%;background:var(--accent);flex:none}
+  @media(max-width:480px){ .eyebrow{font-size:12px;border-radius:16px} }
+  h1{font-size:clamp(42px,6.2vw,72px);line-height:1.02;letter-spacing:-.035em;margin:22px 0 20px;font-weight:800}
+  h1 .hl{color:var(--accent)}
+  .lede{font-size:clamp(17px,2vw,20px);color:var(--muted);max-width:34em;margin:0 0 30px}
+  .lede strong{color:var(--ink)}
+  .actions{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+  .btn{
+    display:inline-flex;align-items:center;gap:9px;text-decoration:none;font-weight:700;font-size:16px;
+    padding:14px 24px;border-radius:999px;min-height:50px;transition:transform .15s ease,opacity .15s ease;
+  }
+  .btn:hover{transform:translateY(-1px)}
+  .btn-primary{background:var(--accent);color:var(--accent-ink)}
+  .btn-ghost{background:var(--surface);color:var(--ink);border:1px solid var(--line)}
+  .hero-note{margin-top:18px;font-size:14px;color:var(--muted)}
+  .hero-note a{color:var(--blue);font-weight:600}
+
+  /* Desktop mock */
+  .desktop{
+    background:var(--dark);border:1px solid var(--dark-line);border-radius:22px;box-shadow:var(--shadow);
+    overflow:hidden;color:#e8f1f5;
+  }
+  .waybar{
+    display:flex;align-items:center;justify-content:space-between;gap:10px;
+    padding:10px 14px;background:#0e151d;border-bottom:1px solid var(--dark-line);
+    font-family:"JetBrains Mono",monospace;font-size:12px;color:#9db0bc;
+  }
+  .waybar .left,.waybar .right{display:flex;gap:14px;align-items:center;min-width:0}
+  .waybar b{color:var(--mint);font-weight:700}
+  .ws{display:inline-flex;gap:5px}
+  .ws i{width:18px;height:6px;border-radius:3px;background:#24313d;display:block}
+  .ws i.on{background:var(--mint)}
+  @media(max-width:480px){ .waybar .hide-s{display:none} }
+  .tiles{display:grid;grid-template-columns:1.25fr 1fr;grid-template-rows:auto auto;gap:10px;padding:12px;background:
+    radial-gradient(560px 300px at 85% -10%, rgba(46,230,168,.20), transparent 60%),
+    radial-gradient(480px 320px at -10% 110%, rgba(110,168,255,.18), transparent 60%),
+    #0b0f14;}
+  .tile{background:rgba(18,26,34,.92);border:1px solid var(--dark-line);border-radius:14px;padding:16px;min-width:0}
+  .tile h3{margin:0 0 6px;font-size:15px;letter-spacing:-.01em}
+  .tile p{margin:0;font-size:13px;color:#9db0bc;line-height:1.55}
+  .tile.welcome{grid-row:span 2}
+  .tile .tag{font-family:"JetBrains Mono",monospace;font-size:11px;color:var(--mint);letter-spacing:.06em;text-transform:uppercase}
+  .checklist{list-style:none;margin:14px 0 0;padding:0;display:grid;gap:9px;font-size:13.5px}
+  .checklist li{display:flex;gap:9px;align-items:center;color:#cfe0e8}
+  .check{width:19px;height:19px;border-radius:50%;background:rgba(46,230,168,.16);color:var(--mint);display:grid;place-items:center;font-size:11px;flex:none;font-weight:700}
+  .check.wait{background:rgba(255,180,84,.16);color:#ffb454}
+  .meter{height:7px;border-radius:99px;background:#24313d;margin-top:12px;overflow:hidden}
+  .meter i{display:block;height:100%;width:72%;background:linear-gradient(90deg,var(--mint),var(--sky));border-radius:99px}
+  .term{font-family:"JetBrains Mono",monospace;font-size:12px;line-height:1.75;color:#b9cdd8;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .term .p{color:var(--mint)} .term .d{color:#647887}
+  @media(max-width:520px){ .tiles{grid-template-columns:1fr} .tile.welcome{grid-row:auto} }
+
+  .strip{border-top:1px solid var(--line);border-bottom:1px solid var(--line);background:var(--surface)}
+  .strip .wrap{display:flex;flex-wrap:wrap;gap:10px 34px;justify-content:space-between;padding-top:18px;padding-bottom:18px;
+    font-family:"JetBrains Mono",monospace;font-size:13px;color:var(--muted)}
+  .strip b{color:var(--ink);font-weight:700}
+
+  section{padding:78px 0}
+  @media(max-width:720px){ section{padding:56px 0} }
+  .sec-head{max-width:44em;margin-bottom:40px}
+  .sec-head .kicker{font-family:"JetBrains Mono",monospace;font-size:13px;color:var(--accent);font-weight:700;letter-spacing:.05em;text-transform:uppercase}
+  h2{font-size:clamp(30px,4vw,44px);letter-spacing:-.03em;line-height:1.1;margin:12px 0 14px;font-weight:800}
+  .sec-head p{color:var(--muted);font-size:17px;margin:0}
+
+  /* Features bento */
+  .bento{display:grid;grid-template-columns:repeat(6,1fr);gap:16px}
+  .card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:28px}
+  .card h3{margin:14px 0 8px;font-size:20px;letter-spacing:-.02em}
+  .card p{margin:0;color:var(--muted);font-size:15.5px}
+  .card .icon{width:44px;height:44px;border-radius:13px;background:var(--accent-soft);color:var(--accent);display:grid;place-items:center}
+  .card .icon svg{width:22px;height:22px}
+  .span3{grid-column:span 3}.span2{grid-column:span 2}.span4{grid-column:span 4}
+  @media(max-width:920px){ .span3,.span2,.span4{grid-column:span 3} }
+  @media(max-width:620px){ .span3,.span2,.span4{grid-column:span 6} .card{padding:24px} }
+  .card.dark{background:var(--dark);color:#e8f1f5;border-color:var(--dark-line)}
+  .card.dark p{color:#9db0bc}
+  .card.dark .icon{background:rgba(46,230,168,.14);color:var(--mint)}
+  .tokens{display:flex;gap:8px;margin-top:18px;flex-wrap:wrap}
+  .tokens i{width:34px;height:34px;border-radius:10px;display:block;border:1px solid rgba(255,255,255,.14)}
+
+  /* Update flow */
+  .flow{background:var(--surface);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+  .steps{display:grid;grid-template-columns:repeat(3,1fr);gap:0}
+  @media(max-width:820px){ .steps{grid-template-columns:1fr} }
+  .step{padding:6px 30px 6px 0}
+  .step + .step{border-left:1px solid var(--line);padding-left:30px}
+  @media(max-width:820px){ .step{padding:20px 0} .step + .step{border-left:none;border-top:1px solid var(--line);padding-left:0} }
+  .step .num{font-family:"JetBrains Mono",monospace;font-weight:700;color:var(--accent);font-size:14px}
+  .step h3{margin:10px 0 8px;font-size:19px;letter-spacing:-.02em}
+  .step p{margin:0;color:var(--muted);font-size:15.5px}
+  .step code{font-family:"JetBrains Mono",monospace;font-size:13px;background:var(--surface2);border:1px solid var(--line);border-radius:7px;padding:2px 7px;color:var(--ink)}
+
+  /* About */
+  .about-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:52px;align-items:start}
+  @media(max-width:920px){ .about-grid{grid-template-columns:1fr;gap:36px} }
+  .about-grid p{color:var(--muted);font-size:17px;margin:0 0 18px}
+  .about-grid p strong{color:var(--ink)}
+  .facts{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden}
+  .facts dl{margin:0}
+  .facts .row{display:flex;justify-content:space-between;gap:20px;padding:16px 22px}
+  .facts .row + .row{border-top:1px solid var(--line)}
+  .facts dt{color:var(--muted);font-size:14px;font-weight:600}
+  .facts dd{margin:0;font-weight:700;text-align:right;font-size:15px}
+  .facts dd a{color:var(--blue);text-decoration:none}
+  .facts dd a:hover{text-decoration:underline}
+
+  /* Contact */
+  .contact{background:var(--dark);color:#e8f1f5;border-radius:28px;padding:clamp(30px,5vw,56px);position:relative;overflow:hidden}
+  .contact::before{content:"";position:absolute;inset:auto -120px -220px auto;width:520px;height:520px;border-radius:50%;
+    background:radial-gradient(circle,rgba(46,230,168,.22),transparent 65%);pointer-events:none}
+  .contact h2{color:#fff}
+  .contact .sub{color:#9db0bc;font-size:17px;max-width:36em;margin:0 0 32px;position:relative}
+  .contact-grid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:16px;position:relative}
+  @media(max-width:860px){ .contact-grid{grid-template-columns:1fr} }
+  .contact-card{background:rgba(18,26,34,.9);border:1px solid var(--dark-line);border-radius:18px;padding:24px;text-decoration:none;display:block;transition:border-color .15s ease,transform .15s ease}
+  .contact-card:hover{border-color:var(--mint);transform:translateY(-2px)}
+  .contact-card .label{font-family:"JetBrains Mono",monospace;font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--mint)}
+  .contact-card .value{display:block;margin-top:10px;font-weight:700;font-size:17px;word-break:break-all;color:#fff}
+  .contact-card .hint{display:block;margin-top:6px;font-size:14px;color:#9db0bc}
+
+  footer{padding:44px 0 52px;color:var(--muted);font-size:14.5px}
+  .foot{display:flex;flex-wrap:wrap;gap:14px 30px;justify-content:space-between;align-items:center;border-top:1px solid var(--line);padding-top:28px}
+  .foot a{color:var(--muted);text-decoration:none;padding:8px 2px;display:inline-block}
+  .foot a:hover{color:var(--ink)}
+  .foot .brandline{color:var(--ink);font-weight:700}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap nav">
+    <a class="brand" href="#top" aria-label="New Age Organization — home">
+      <span class="mark" aria-hidden="true">P</span>
+      <span>New Age Organization<small>Prime Linux</small></span>
+    </a>
+    <nav class="links" aria-label="Site">
+      <a href="#product">Product</a>
+      <a href="#updates">Updates</a>
+      <a href="#about">Company</a>
+      <a href="#contact">Contact</a>
+      <a class="cta" href="https://github.com/Sean-Morrissey/prime-linux">GitHub&nbsp;↗</a>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+
+  <!-- Hero -->
+  <div class="hero">
+    <div class="wrap hero-grid">
+      <div>
+        <span class="eyebrow"><span class="dot" aria-hidden="true"></span> New Age Organization LLC · Ohio · Est. 2022</span>
+        <h1>Linux power.<br><span class="hl">Prime</span> polish.</h1>
+        <p class="lede"><strong>Prime Linux</strong> is a polished desktop layer on <strong>CachyOS and Hyprland</strong> — the speed and freedom of a modern Linux system, with the ease and finish people expect from macOS or Windows. Safe updates, sensible defaults, and a desktop that looks after itself.</p>
+        <div class="actions">
+          <a class="btn btn-primary" href="https://github.com/Sean-Morrissey/prime-linux">View Prime Linux on GitHub&nbsp;↗</a>
+          <a class="btn btn-ghost" href="#product">See what it does</a>
+        </div>
+        <p class="hero-note">Open source and in active development. Questions? <a href="mailto:sean@newageorg.dev">sean@newageorg.dev</a></p>
+      </div>
+
+      <div class="desktop" role="img" aria-label="Illustration of the Prime Linux desktop: a welcome wizard, a staged signed update, and Prime Doctor reporting a healthy system.">
+        <div class="waybar" aria-hidden="true">
+          <div class="left"><b>prime</b><span class="ws"><i class="on"></i><i></i><i></i><i></i></span><span class="hide-s">Welcome</span></div>
+          <div class="right"><span class="hide-s">Doctor: healthy</span><span>Wi-Fi</span><span>10:42</span></div>
+        </div>
+        <div class="tiles" aria-hidden="true">
+          <div class="tile welcome">
+            <span class="tag">Welcome wizard</span>
+            <h3>Set up in minutes</h3>
+            <p>Guided first run — account, display, theme, and essentials, without a wiki open in another tab.</p>
+            <ul class="checklist">
+              <li><span class="check">✓</span> Display &amp; scaling</li>
+              <li><span class="check">✓</span> Theme &amp; accent</li>
+              <li><span class="check">✓</span> Snapshot taken</li>
+              <li><span class="check wait">…</span> Apps &amp; defaults</li>
+            </ul>
+          </div>
+          <div class="tile">
+            <span class="tag">Prime Update</span>
+            <h3>Signed &amp; staged</h3>
+            <p>New layer release verified, snapshot ready, desktop stack held until tested together.</p>
+            <div class="meter"><i></i></div>
+          </div>
+          <div class="tile">
+            <span class="tag">Prime Doctor</span>
+            <div class="term" style="margin-top:8px">
+              <div><span class="p">$</span> prime doctor</div>
+              <div><span class="d">✓</span> config valid</div>
+              <div><span class="d">✓</span> rollback ready</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="strip">
+    <div class="wrap">
+      <span><b>Base</b>&nbsp; CachyOS</span>
+      <span><b>Compositor</b>&nbsp; Hyprland</span>
+      <span><b>Updates</b>&nbsp; signed · staged · gated</span>
+      <span><b>License</b>&nbsp; open source</span>
+    </div>
+  </div>
+
+  <!-- Product -->
+  <section id="product">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="kicker">The product</span>
+        <h2>Everything between the kernel and you, handled.</h2>
+        <p>Prime Linux is not another distro to maintain from scratch. It is a finished layer on a fast, modern base — so the system stays current underneath while the experience on top stays calm, consistent, and hard to break.</p>
+      </div>
+
+      <div class="bento">
+        <article class="card dark span4">
+          <div class="icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l7 3v5c0 4.5-3 8.5-7 10-4-1.5-7-5.5-7-10V6l7-3z"/><path d="M9 12l2 2 4-4"/></svg></div>
+          <h3>Safe, staged, signed updates</h3>
+          <p>The layer updates itself through signed releases rolled out in stages — not a blind package dump. Every update is verified before it lands, and a snapshot is taken first, so a bad day is a rollback, not a reinstall.</p>
+        </article>
+
+        <article class="card span2">
+          <div class="icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="14" rx="2"/><path d="M3 9h18M7 21h10"/></svg></div>
+          <h3>Desktop-stack gate</h3>
+          <p>Hyprland, the bar, and the launcher move as one tested stack. If a new version would break the desktop, the gate holds it back until the set works together.</p>
+        </article>
+
+        <article class="card span2">
+          <div class="icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 3-6.7"/><path d="M3 4v5h5"/></svg></div>
+          <h3>Snapshot rollback</h3>
+          <p>Known-good restore points before changes that matter. If an update misbehaves, go back to the system that worked — files and settings intact.</p>
+        </article>
+
+        <article class="card span2">
+          <div class="icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20l4-1 11-11a2.1 2.1 0 0 0-3-3L5 16l-1 4z"/></svg></div>
+          <h3>Welcome wizard</h3>
+          <p>First boot walks you through setup in plain language — display, theme, essentials — and leaves you on a desktop that already feels finished.</p>
+        </article>
+
+        <article class="card span2">
+          <div class="icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M19.1 4.9L17 7M7 17l-2.1 2.1"/></svg></div>
+          <h3>Unified settings</h3>
+          <p>One settings home for the whole desktop — appearance, input, displays, updates — instead of a dozen config files scattered across your home directory.</p>
+        </article>
+
+        <article class="card span3">
+          <div class="icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 3a15 15 0 0 1 0 18M3 12h18"/></svg></div>
+          <h3>Design-token theming</h3>
+          <p>One set of design tokens drives the bar, launcher, notifications, and windows. Change the accent once and the whole desktop follows — consistently, everywhere.</p>
+          <div class="tokens" aria-hidden="true">
+            <i style="background:#2ee6a8"></i><i style="background:#6ea8ff"></i><i style="background:#b18cff"></i><i style="background:#ffb454"></i><i style="background:#ff7a93"></i><i style="background:#0b0f14"></i>
+          </div>
+        </article>
+
+        <article class="card span3">
+          <div class="icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h4l2.5-6 4 12L16 12h5"/></svg></div>
+          <h3>Prime Doctor</h3>
+          <p>A built-in self-check that finds broken configs, dead services, and missing pieces — and repairs what it safely can. When something feels off, the system tells you what, in words a human can act on.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- Updates -->
+  <section class="flow" id="updates">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="kicker">How updates work</span>
+        <h2>Current, without the roulette.</h2>
+        <p>Rolling-release speed is great right up until it breaks your morning. Prime Linux keeps the speed and removes the gamble.</p>
+      </div>
+      <div class="steps">
+        <div class="step">
+          <span class="num">01</span>
+          <h3>Verify, then stage</h3>
+          <p>Layer releases are signed and rolled out in stages. Your machine only installs a release that checks out — <code>prime update</code> handles the rest.</p>
+        </div>
+        <div class="step">
+          <span class="num">02</span>
+          <h3>Gate the desktop stack</h3>
+          <p>Compositor, bar, and launcher are tested as a set. A version that would break the desktop is held until the whole stack is ready together.</p>
+        </div>
+        <div class="step">
+          <span class="num">03</span>
+          <h3>Snapshot before, rollback if needed</h3>
+          <p>A restore point is taken before the change. If anything is wrong afterward, one rollback returns you to the last system that worked.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- About -->
+  <section id="about">
+    <div class="wrap about-grid">
+      <div>
+        <div class="sec-head" style="margin-bottom:24px">
+          <span class="kicker">The company</span>
+          <h2>New Age Organization LLC</h2>
+        </div>
+        <p><strong>New Age Organization LLC</strong> is an Ohio software company founded in <strong>2022</strong> by <strong>Sean Morrissey</strong>. We build Prime Linux: a desktop experience that gives everyday users the polish they expect from a commercial operating system, on top of the openness and performance of Linux.</p>
+        <p>Prime Linux is developed in the open. The code, the design decisions, and the roadmap live on GitHub, where anyone can inspect how the layer works, report problems, and contribute.</p>
+        <p>Our focus is narrow on purpose: one product, done properly — a Linux desktop that updates safely, configures itself sensibly, and stays out of your way.</p>
+        <div class="actions" style="margin-top:26px">
+          <a class="btn btn-ghost" href="https://github.com/Sean-Morrissey/prime-linux">github.com/Sean-Morrissey/prime-linux&nbsp;↗</a>
+        </div>
+      </div>
+      <div class="facts" aria-label="Company facts">
+        <dl>
+          <div class="row"><dt>Company</dt><dd>New Age Organization LLC</dd></div>
+          <div class="row"><dt>Founded</dt><dd>2022 · Ohio, USA</dd></div>
+          <div class="row"><dt>Founder</dt><dd>Sean Morrissey</dd></div>
+          <div class="row"><dt>Product</dt><dd>Prime Linux</dd></div>
+          <div class="row"><dt>Built on</dt><dd>CachyOS · Hyprland</dd></div>
+          <div class="row"><dt>Source</dt><dd><a href="https://github.com/Sean-Morrissey/prime-linux">Open source on GitHub</a></dd></div>
+          <div class="row"><dt>Website</dt><dd><a href="https://newageorg.dev">newageorg.dev</a></dd></div>
+        </dl>
+      </div>
+    </div>
+  </section>
+
+  <!-- Contact -->
+  <section id="contact" style="padding-top:0">
+    <div class="wrap">
+      <div class="contact">
+        <span class="kicker mono" style="color:var(--mint);font-size:13px;font-weight:700;letter-spacing:.05em;text-transform:uppercase">Contact</span>
+        <h2>Talk to us.</h2>
+        <p class="sub">Questions about Prime Linux, partnership or press inquiries, or feedback from running the layer — email reaches the founder directly.</p>
+        <div class="contact-grid">
+          <a class="contact-card" href="mailto:sean@newageorg.dev">
+            <span class="label">General</span>
+            <span class="value">sean@newageorg.dev</span>
+            <span class="hint">Product questions &amp; feedback</span>
+          </a>
+          <a class="contact-card" href="mailto:founder@newageorg.dev">
+            <span class="label">Founder</span>
+            <span class="value">founder@newageorg.dev</span>
+            <span class="hint">Partnerships &amp; press</span>
+          </a>
+          <a class="contact-card" href="https://github.com/Sean-Morrissey/prime-linux">
+            <span class="label">Open source</span>
+            <span class="value">GitHub ↗</span>
+            <span class="hint">Code, issues &amp; contributions</span>
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="wrap foot">
+    <span><span class="brandline">New Age Organization LLC</span> · Ohio, USA · Prime Linux</span>
+    <span>
+      <a href="#product">Product</a> ·
+      <a href="#about">Company</a> ·
+      <a href="mailto:sean@newageorg.dev">sean@newageorg.dev</a> ·
+      <a href="https://github.com/Sean-Morrissey/prime-linux">GitHub</a>
+    </span>
+    <span>© 2026 New Age Organization LLC</span>
+  </div>
+</footer>
+
+</body>
+</html>
